@@ -254,6 +254,7 @@ basic information about all grids (most notably the average update time):
 
 ### Unreleased
 
+- Fix power updates for consumers and traps
 - Fix power-node removal when chunks are unloaded
 - Protect power saves and backups when recovery fails
 - Update compatibility for 7 Days to Die V3.4

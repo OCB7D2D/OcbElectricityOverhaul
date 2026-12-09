@@ -219,7 +219,7 @@ static class PowerDistributionPatch
     [HarmonyPatch("HandlePowerUpdate")]
     public class PowerConsumer_HandlePowerUpdate
     {
-        static bool Prefix(PowerConsumerToggle __instance,
+        static bool Prefix(PowerConsumer __instance,
             bool isOn, ref bool ___lastActivate)
         {
             bool activated = __instance.IsPowered & isOn;
