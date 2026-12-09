@@ -254,6 +254,7 @@ basic information about all grids (most notably the average update time):
 
 ### Unreleased
 
+- Protect power saves and backups when recovery fails
 - Update compatibility for 7 Days to Die V3.4
 
 ### Version 2.2.3
