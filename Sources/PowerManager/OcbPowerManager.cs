@@ -907,8 +907,8 @@ public class OcbPowerManager : PowerManagerBase
         base.RemoveParent(node);
         // ResetGrids();
         IsDirty = true;
-        node.TileEntity.parentPosition =
-            new Vector3i(-9999, -9999, -9999);
+        if (node.TileEntity != null)
+            node.TileEntity.parentPosition = new Vector3i(-9999, -9999, -9999);
     }
 
     public override void SetParent(PowerItem child, PowerItem parent)
