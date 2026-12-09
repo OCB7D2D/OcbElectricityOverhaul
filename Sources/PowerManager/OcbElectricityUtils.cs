@@ -189,39 +189,23 @@ namespace OCB
             // CurrentPower acts as a internal buffer, where excess energy is stored.
             if (bank.CurrentPower < bank.MaxOutput)
             {
-                float neededToMax = bank.MaxOutput - bank.CurrentPower;
+                int neededToMax = bank.MaxOutput - bank.CurrentPower;
                 for (int index = 0; index < bank.Stacks.Length; ++index)
                 {
                     // Skip over empty battery slots
                     if (bank.Stacks[index].IsEmpty()) continue;
 
-                    // Get how many uses are left over for this battery (related to quality)
-                    // Each battery quality has a different maximum use time (use times are
-                    // inherited from e.g. tools), so empty batteries have `UseTimes` equal
-                    // to `MaxUseTimes`, while full batteries have `UseTimes` equal to `0`.
-                    float usesLeftOver = bank.Stacks[index].itemValue.MaxUseTimes
-                                         - (int)bank.Stacks[index].itemValue.UseTimes;
+                    var battery = bank.Stacks[index].itemValue;
+                    float usesLeft = Mathf.Max(0f, battery.MaxUseTimes - battery.UseTimes);
+                    int produced = (int)Mathf.Min(neededToMax, usesLeft * BatteryPowerPerUse);
+                    produced = Mathf.Min(produced, ushort.MaxValue - bank.CurrentPower);
+                    if (produced <= 0) continue;
 
-                    if (neededToMax <= usesLeftOver * BatteryPowerPerUse)
-                    {
-                        bank.Stacks[index].itemValue.UseTimes += neededToMax / BatteryPowerPerUse;
-                        bank.CurrentPower += (ushort)neededToMax;
-                        // break; // Don't break in order to drain all batteries, this means we add
-                        // more power than needed to the `CurrentPower` buffer, which means the initial
-                        // condition will be true for multiple ticks (equals amount of slots filled).
-                        // This is the simplest way to drain all batteries equally, although since we
-                        // take the same amount on each tick, lower quality batteries are faster empty
-                        // than high quality batteries (which seems an acceptable game condition).
-                        // This also leads to a "quite" efficient implementation in contrast to
-                        // solutions that try to evenly distribute the energy demand on each tick.
-                    }
-                    else
-                    {
-                        // If battery can only sustain the required demand partially, take what is left.
-                        bank.Stacks[index].itemValue.UseTimes += usesLeftOver / BatteryPowerPerUse;
-                        bank.CurrentPower += (ushort)usesLeftOver;
-
-                    }
+                    battery.UseTimes = Mathf.Min(battery.MaxUseTimes,
+                        battery.UseTimes + produced / (float)BatteryPowerPerUse);
+                    bank.CurrentPower += (ushort)produced;
+                    // Each battery contributes the same amount when possible; the extra
+                    // power remains buffered for later ticks.
                 }
             }
         }
@@ -263,33 +247,16 @@ namespace OCB
                 {
                     // Check if slot actually holds a battery
                     if (bank.Stacks[index].IsEmpty()) continue;
-                    // Fix battery uses out of range (play safe)
-                    bank.Stacks[index].itemValue.UseTimes =
-                    MathUtils.Max(0, MathUtils.Min(
-                        (int)bank.Stacks[index].itemValue.UseTimes,
-                        bank.Stacks[index].itemValue.MaxUseTimes));
-                    // Check if the battery slot can hold any more power
-                    if (bank.Stacks[index].itemValue.UseTimes <= 0) continue;
+                    var battery = bank.Stacks[index].itemValue;
+                    battery.UseTimes = Mathf.Clamp(battery.UseTimes, 0f, battery.MaxUseTimes);
+                    if (battery.UseTimes <= 0) continue;
 
-                    // Get demand of local battery or what is left
-                    ushort demand = (ushort)Mathf.Min(GetChargeByQuality(
-                        bank.Stacks[index].itemValue), power);
-                    float demandUses = demand / (float)BatteryPowerPerUse;
-                    // Check if current battery can take the full charge load
-                    if (bank.Stacks[index].itemValue.UseTimes >= demandUses)
-                    {
-                        bank.Stacks[index].itemValue.UseTimes -= demandUses;
-                        power -= demand;
-                        used += demand;
-                    }
-                    // Can only take partial load (battery is fully charged)
-                    else
-                    {
-                        power -= (ushort)(bank.Stacks[index].itemValue.UseTimes * BatteryPowerPerUse);
-                        used += (ushort)(bank.Stacks[index].itemValue.UseTimes * BatteryPowerPerUse);
-                        bank.Stacks[index].itemValue.UseTimes = 0;
-                    }
-
+                    int demand = Mathf.Min(GetChargeByQuality(battery), power);
+                    int charged = (int)Mathf.Min(demand, battery.UseTimes * BatteryPowerPerUse);
+                    if (charged <= 0) continue;
+                    battery.UseTimes = Mathf.Max(0f, battery.UseTimes - charged / (float)BatteryPowerPerUse);
+                    power -= charged;
+                    used += charged;
                 }
             }
             // Copied from original DLL

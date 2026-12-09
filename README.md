@@ -254,6 +254,7 @@ basic information about all grids (most notably the average update time):
 
 ### Unreleased
 
+- Preserve fractional battery charge and correct partial discharges
 - Fix power updates for consumers and traps
 - Fix power-node removal when chunks are unloaded
 - Protect power saves and backups when recovery fails
