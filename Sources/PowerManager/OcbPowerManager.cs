@@ -339,6 +339,8 @@ public class OcbPowerManager : PowerManagerBase
     public void RegeneratePowerSource(OcbPowerSource source)
     {
 
+        ushort previousMaxOutput = source.MaxOutput;
+        ushort previousMaxProduction = source.MaxProduction;
         // Code is coped from vanilla game dll
         if (source is OcbPowerSolarPanel solar)
         {
@@ -409,6 +411,9 @@ public class OcbPowerManager : PowerManagerBase
             source.MaxOutput, source.MaxPower);
         source.MaxProduction = (ushort)Mathf.Min(
             source.MaxProduction, source.MaxOutput);
+        if (source is OcbPowerSolarPanel panel &&
+            (source.MaxOutput != previousMaxOutput || source.MaxProduction != previousMaxProduction))
+            panel.StatsSyncPending = true;
 
         if (source.IsOn)
         {

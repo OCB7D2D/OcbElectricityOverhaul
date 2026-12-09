@@ -110,26 +110,11 @@ public class OcbPowerSolarPanel : PowerSolarPanelBase
 
         ushort previousWindFactor = EncodedWindFactor;
         ushort previousLightLevel = LightLevel;
+        if (ProductionFactor != factor) hasChangesLocal = true;
         ProductionFactor = factor;
         LightLevel = (ushort)(Mathf.Clamp01(factor) * ushort.MaxValue);
         if (isWindMill ? previousWindFactor != EncodedWindFactor : previousLightLevel != LightLevel)
             StatsSyncPending = true;
-
-        // We keep the power generation to a minimum of 1 watts
-        // This will make sure we can always switch it off
-        ushort power = (ushort)Mathf.Min(Mathf.Max(MaxPower * factor, 1f), ushort.MaxValue);
-
-        // if (isWindMill) Log.Out("Wind max power of {0} at {1}", power, factor);
-        // else Log.Out("Solar max power of {0} at {1} X {2}", power, factor, sunLight);
-
-        // Update power output if required
-        if (MaxOutput != power)
-        {
-            MaxOutput = power;
-            StatsSyncPending = true;
-            // __instance.SendHasLocalChangesToRoot()
-            hasChangesLocal |= true;
-        }
 
     }
 
