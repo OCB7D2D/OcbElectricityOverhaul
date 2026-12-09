@@ -95,11 +95,13 @@ public class OcbPowerSolarPanel : PowerSolarPanelBase
 
         this.lastHasLight = this.HasLight;
 
-        // this.HasLight = this.sunLight == (byte)15 && GameManager.Instance.World.IsDaytime();
-
         // Get dynamic factor for wind (perlin-noise) or sun-light (from chunk light)
-        float factor = isWindMill ? TimeWindFactor(GameManager.Instance.World, Position)
-            : TimeLightFactor(GameManager.Instance.World, Position.x) * sunLight / 15f;
+        World world = GameManager.Instance.World;
+        float factor = isWindMill ? TimeWindFactor(world, Position)
+            : world.IsDaytime() ? TimeLightFactor(world, Position.x) * sunLight / 15f : 0f;
+        this.HasLight = factor > 0f;
+        if (IsOn && lastHasLight != HasLight)
+            HandleOnOffSound();
 
         // Keep the network light level normalized while retaining wind bonuses.
         ProductionFactor = factor;

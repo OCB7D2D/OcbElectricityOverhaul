@@ -41,7 +41,7 @@ public abstract class PowerSolarPanelBase : OcbPowerSource
             if (isWindMill) return true;
             return hasLight;
         }
-        private set {
+        protected set {
             hasLight = value;
         }
     }
