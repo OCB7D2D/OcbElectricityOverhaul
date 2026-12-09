@@ -4,8 +4,13 @@
     // ####################################################################
     // ####################################################################
 
+    public const byte SolarChargeChanged = 1;
+    public const byte GeneratorChargeChanged = 2;
+    public const byte BatteryChargeChanged = 4;
+
     public class OcbClientPowerData : ClientPowerData
     {
+        public byte ChangedChargeSources;
         public ushort MaxProduction;
         public ushort MaxGridProduction;
         public ushort LentConsumed;
@@ -76,9 +81,11 @@
             case StreamModeWrite.Persistency:
                 break;
             case StreamModeWrite.ToServer:
+                _bw.Write(data.ChangedChargeSources);
                 _bw.Write(data.ChargeFromSolar);
                 _bw.Write(data.ChargeFromGenerator);
                 _bw.Write(data.ChargeFromBattery);
+                data.ChangedChargeSources = 0;
                 break;
             default: // ToClient
                 if (!(base.PowerItem is OcbPowerSource))
@@ -129,15 +136,19 @@
             case StreamModeRead.Persistency:
                 break;
             case StreamModeRead.FromClient:
-                data.ChargeFromSolar = _br.ReadBoolean();
-                data.ChargeFromGenerator = _br.ReadBoolean();
-                data.ChargeFromBattery = _br.ReadBoolean();
+                byte changed = _br.ReadByte();
+                bool chargeFromSolar = _br.ReadBoolean();
+                bool chargeFromGenerator = _br.ReadBoolean();
+                bool chargeFromBattery = _br.ReadBoolean();
                 if (!(base.PowerItem is OcbPowerSource))
                     Log.Error("Not of type PowerSourceOcb");
                 var source = base.PowerItem as OcbPowerSource;
-                source.ChargeFromSolar = data.ChargeFromSolar;
-                source.ChargeFromGenerator = data.ChargeFromGenerator;
-                source.ChargeFromBattery = data.ChargeFromBattery;
+                if ((changed & SolarChargeChanged) != 0)
+                    source.ChargeFromSolar = data.ChargeFromSolar = chargeFromSolar;
+                if ((changed & GeneratorChargeChanged) != 0)
+                    source.ChargeFromGenerator = data.ChargeFromGenerator = chargeFromGenerator;
+                if ((changed & BatteryChargeChanged) != 0)
+                    source.ChargeFromBattery = data.ChargeFromBattery = chargeFromBattery;
                 break;
             default: // FromServer
                 if (!_br.ReadBoolean()) break;

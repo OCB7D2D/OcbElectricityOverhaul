@@ -136,11 +136,9 @@ public class XUiC_OcbPowerSourceStats : XUiController
         {
             var source = Owner.TileEntity.ClientData
                 as OcbTileEntityPowerSource.OcbClientPowerData;
-            if (source.ChargeFromSolar != chargeFromSolar)
-            {
-                source.ChargeFromSolar = chargeFromSolar;
-                Owner.TileEntity.SetModified();
-            }
+            source.ChargeFromSolar = chargeFromSolar;
+            source.ChangedChargeSources |= OcbTileEntityPowerSource.SolarChargeChanged;
+            Owner.TileEntity.SetModified();
         }
     }
 
@@ -166,11 +164,9 @@ public class XUiC_OcbPowerSourceStats : XUiController
         {
             var source = Owner.TileEntity.ClientData
                 as OcbTileEntityPowerSource.OcbClientPowerData;
-            if (source.ChargeFromGenerator != chargeFromGenerator)
-            {
-                source.ChargeFromGenerator = chargeFromGenerator;
-                Owner.TileEntity.SetModified();
-            }
+            source.ChargeFromGenerator = chargeFromGenerator;
+            source.ChangedChargeSources |= OcbTileEntityPowerSource.GeneratorChargeChanged;
+            Owner.TileEntity.SetModified();
         }
     }
 
@@ -196,11 +192,9 @@ public class XUiC_OcbPowerSourceStats : XUiController
         {
             var source = Owner.TileEntity.ClientData
                 as OcbTileEntityPowerSource.OcbClientPowerData;
-            if (source.ChargeFromBattery != chargeFromBattery)
-            {
-                source.ChargeFromBattery = chargeFromBattery;
-                Owner.TileEntity.SetModified();
-            }
+            source.ChargeFromBattery = chargeFromBattery;
+            source.ChangedChargeSources |= OcbTileEntityPowerSource.BatteryChargeChanged;
+            Owner.TileEntity.SetModified();
         }
     }
 

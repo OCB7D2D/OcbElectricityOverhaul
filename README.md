@@ -182,7 +182,8 @@ cleanly, as in my testing this seemed to enable some kind of "power hack".
 Battery banks have additional "Charging" in-game options, where you can set
 from which power source a specific bank should take power for charging. This
 allows to have diesel generators as true backups only in the night, while
-batteries are only charged during the day via solar panels.
+batteries are only charged during the day via solar panels. In multiplayer,
+each charging setting is updated independently on the server.
 
 ### Slot item degradation (for solar/wind)
 
@@ -254,6 +255,7 @@ basic information about all grids (most notably the average update time):
 
 ### Unreleased
 
+- Synchronize battery charging settings independently in multiplayer
 - Show wind production above 100 percent when the height bonus applies
 - Stop solar generation at night and update running sounds with light
 - Preserve the wind height bonus without overflowing source capacity
