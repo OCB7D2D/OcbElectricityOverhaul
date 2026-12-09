@@ -389,13 +389,12 @@ public class OcbPowerManager : PowerManagerBase
                 solar.CheckLightLevel(); // Update light/wind levels with time
             }
             
-            float factor = (float)solar.LightLevel / ushort.MaxValue;
             float production = !source.IsOn ? 0 : solar.StackPower;
-            source.MaxOutput = solar.StackPower;
 
             // Round solar power always up
-            production = Mathf.Ceil(factor * production);
+            production = Mathf.Min(Mathf.Ceil(solar.ProductionFactor * production), ushort.MaxValue);
             source.MaxProduction = (ushort)production;
+            source.MaxOutput = (ushort)Mathf.Max(solar.StackPower, source.MaxProduction);
         }
         else
         {

@@ -8,6 +8,7 @@ public class OcbPowerSolarPanel : PowerSolarPanelBase
 
     // Last calculated light level
     public ushort LightLevel;
+    public float ProductionFactor;
 
     // Wear factor set by Block XML
     public float WearFactor = 1f;
@@ -100,12 +101,13 @@ public class OcbPowerSolarPanel : PowerSolarPanelBase
         float factor = isWindMill ? TimeWindFactor(GameManager.Instance.World, Position)
             : TimeLightFactor(GameManager.Instance.World, Position.x) * sunLight / 15f;
 
-        // Update the light level for this panel
-        LightLevel = (ushort)(factor * ushort.MaxValue);
+        // Keep the network light level normalized while retaining wind bonuses.
+        ProductionFactor = factor;
+        LightLevel = (ushort)(Mathf.Clamp01(factor) * ushort.MaxValue);
 
         // We keep the power generation to a minimum of 1 watts
         // This will make sure we can always switch it off
-        ushort power = (ushort)(Mathf.Max(MaxPower * factor, 1f));
+        ushort power = (ushort)Mathf.Min(Mathf.Max(MaxPower * factor, 1f), ushort.MaxValue);
 
         // if (isWindMill) Log.Out("Wind max power of {0} at {1}", power, factor);
         // else Log.Out("Solar max power of {0} at {1} X {2}", power, factor, sunLight);
