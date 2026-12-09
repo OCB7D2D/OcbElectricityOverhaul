@@ -134,9 +134,18 @@ public static class XUiPowerSourceStats
         }
         else
         {
+            if (instance.blockValue.Block.Properties.GetBool("IsWindmill"))
+                return (ushort)Math.Min(GetWindFactor(instance) * ushort.MaxValue, ushort.MaxValue);
             return instance.ClientData.LightLevel;
         }
         return 0;
+    }
+
+    public static float GetWindFactor(OcbTileEntityPowerSource instance)
+    {
+        if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
+            return instance.GetPowerItem() is OcbPowerSolarPanel panel ? panel.ProductionFactor : 0f;
+        return instance.ClientData.LightLevel * OcbPowerSolarPanel.MaxWindFactor / ushort.MaxValue;
     }
 
     public static ushort GetLocalGridConsumerUsed(OcbTileEntityPowerSource instance)
@@ -308,6 +317,10 @@ public static class XUiPowerSourceStats
                     break;
                 case "LightLevel": // unused
                     value = te == null ? "n/a" : maxOutputFormatter.Format(GetLightLevel(te));
+                    __result = true;
+                    break;
+                case "WindPercent":
+                    value = te == null ? "n/a" : (100f * GetWindFactor(te)).ToString("0");
                     __result = true;
                     break;
 

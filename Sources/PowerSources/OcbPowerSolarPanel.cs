@@ -9,6 +9,10 @@ public class OcbPowerSolarPanel : PowerSolarPanelBase
     // Last calculated light level
     public ushort LightLevel;
     public float ProductionFactor;
+    public const float MaxWindFactor = 1.25f;
+
+    public ushort EncodedWindFactor => (ushort)Mathf.RoundToInt(
+        Mathf.Clamp01(ProductionFactor / MaxWindFactor) * ushort.MaxValue);
 
     // Wear factor set by Block XML
     public float WearFactor = 1f;
@@ -46,7 +50,7 @@ public class OcbPowerSolarPanel : PowerSolarPanelBase
         // if y is 10 below world height, factor will be zero
         speed *= Mathf.Lerp(0, 1, Mathf.InverseLerp(height - 10, height, position.y));
         // if y is above 50 up to 125 we gain a bonus up to 25%
-        speed *= Mathf.Lerp(1, 1.25f, Mathf.InverseLerp(50, 125, position.y));
+        speed *= Mathf.Lerp(1, MaxWindFactor, Mathf.InverseLerp(50, 125, position.y));
         // Make sure to return a minimum and in defined quantums
         return Mathf.Max((int)(speed * 12f) / 12f, 0.05f);
     }
@@ -103,7 +107,7 @@ public class OcbPowerSolarPanel : PowerSolarPanelBase
         if (IsOn && lastHasLight != HasLight)
             HandleOnOffSound();
 
-        // Keep the network light level normalized while retaining wind bonuses.
+        ushort previousWindFactor = EncodedWindFactor;
         ProductionFactor = factor;
         LightLevel = (ushort)(Mathf.Clamp01(factor) * ushort.MaxValue);
 
@@ -121,6 +125,10 @@ public class OcbPowerSolarPanel : PowerSolarPanelBase
             TileEntity?.MarkChanged();
             // __instance.SendHasLocalChangesToRoot()
             hasChangesLocal |= true;
+        }
+        else if (isWindMill && previousWindFactor != EncodedWindFactor)
+        {
+            TileEntity?.MarkChanged();
         }
 
     }

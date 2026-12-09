@@ -104,8 +104,9 @@
                 _bw.Write(source.ChargeFromSolar);
                 _bw.Write(source.ChargeFromGenerator);
                 _bw.Write(source.ChargeFromBattery);
+                // Wind uses the same field scaled to its 125% maximum.
                 if (source is OcbPowerSolarPanel panel)
-                    _bw.Write(panel.LightLevel);
+                    _bw.Write(panel.isWindMill ? panel.EncodedWindFactor : panel.LightLevel);
                 else _bw.Write((ushort)0);
                 break;
         }

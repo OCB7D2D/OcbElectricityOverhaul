@@ -168,7 +168,8 @@ public static class CustomActivationTextPatch
                         AppendLine(ref __result, string.Format(
                             Localization.Get(label),
                             solar.LastPowerUsed, solar.MaxProduction,
-                            100f * solar.LightLevel / ushort.MaxValue,
+                            block.Properties.GetBool("IsWindmill") ? 100f * solar.ProductionFactor :
+                                100f * solar.LightLevel / ushort.MaxValue,
                             hasQuality ? GetRepairText(solar) : ""));
                     }
                     else if (pw is OcbPowerGenerator generator)

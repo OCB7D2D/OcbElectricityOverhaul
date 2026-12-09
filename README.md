@@ -254,6 +254,7 @@ basic information about all grids (most notably the average update time):
 
 ### Unreleased
 
+- Show wind production above 100 percent when the height bonus applies
 - Stop solar generation at night and update running sounds with light
 - Preserve the wind height bonus without overflowing source capacity
 - Preserve fractional battery charge and correct partial discharges

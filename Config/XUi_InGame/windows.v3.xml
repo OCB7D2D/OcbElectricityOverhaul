@@ -33,7 +33,7 @@
 		</panel>
 		<panel height="30" width="340" disableautobackground="true" visible="{IsWindMill}" tooltip_key="xuiWindLevelTooltip">
 			<sprite depth="1" name="windowIcon" style="icon22px" pos="2,-2" sprite="ui_game_symbol_wind"/>
-			<label depth="1" width="180" pos="30,-2" name="lblCharging" font_size="22" text="{WindLevelTitle|once}: [DECEA3]{Percent:LightLevel/ushort.MaxValue}%[-]"/>
+			<label depth="1" width="180" pos="30,-2" name="lblCharging" font_size="22" text="{WindLevelTitle|once}: [DECEA3]{WindPercent}%[-]"/>
 			<sprite depth="2" width="70" pos="135, -7" height="10" type="sliced" color="[black]"/>
 			<sprite depth="2" width="68" pos="136, -8" height="8" type="sliced" color="[mediumGrey]"/>
 			<sprite depth="2" width="68" pos="136, -8" height="8" type="filled" color="96,96,255" fill="{Filler:LightLevel/ushort.MaxValue}"/>
