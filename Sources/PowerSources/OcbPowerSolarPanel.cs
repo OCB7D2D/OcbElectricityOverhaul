@@ -9,6 +9,7 @@ public class OcbPowerSolarPanel : PowerSolarPanelBase
     // Last calculated light level
     public ushort LightLevel;
     public float ProductionFactor;
+    public bool StatsSyncPending;
     public const float MaxWindFactor = 1.25f;
 
     public ushort EncodedWindFactor => (ushort)Mathf.RoundToInt(
@@ -108,8 +109,11 @@ public class OcbPowerSolarPanel : PowerSolarPanelBase
             HandleOnOffSound();
 
         ushort previousWindFactor = EncodedWindFactor;
+        ushort previousLightLevel = LightLevel;
         ProductionFactor = factor;
         LightLevel = (ushort)(Mathf.Clamp01(factor) * ushort.MaxValue);
+        if (isWindMill ? previousWindFactor != EncodedWindFactor : previousLightLevel != LightLevel)
+            StatsSyncPending = true;
 
         // We keep the power generation to a minimum of 1 watts
         // This will make sure we can always switch it off
@@ -122,13 +126,9 @@ public class OcbPowerSolarPanel : PowerSolarPanelBase
         if (MaxOutput != power)
         {
             MaxOutput = power;
-            TileEntity?.MarkChanged();
+            StatsSyncPending = true;
             // __instance.SendHasLocalChangesToRoot()
             hasChangesLocal |= true;
-        }
-        else if (isWindMill && previousWindFactor != EncodedWindFactor)
-        {
-            TileEntity?.MarkChanged();
         }
 
     }

@@ -41,6 +41,19 @@
 
     public new OcbClientPowerData ClientData => base.ClientData as OcbClientPowerData;
 
+    private float nextStatsSyncTime;
+
+    public void SyncPowerStats(OcbPowerSource source)
+    {
+        var panel = source as OcbPowerSolarPanel;
+        if ((panel == null || !panel.StatsSyncPending) &&
+            (!IsUserAccessing() || UnityEngine.Time.time < nextStatsSyncTime)) return;
+
+        MarkChanged();
+        if (panel != null) panel.StatsSyncPending = false;
+        nextStatsSyncTime = UnityEngine.Time.time + 1f;
+    }
+
     // ####################################################################
     // ####################################################################
 

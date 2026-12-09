@@ -237,6 +237,9 @@ public class OcbPowerManager : PowerManagerBase
         // Not sure if this does much at all currently
         foreach (OcbPowerSource source in root.PowerSources)
             FinalizePowerSource(source);
+        foreach (OcbPowerSource source in root.PowerSources)
+            if (source.TileEntity is OcbTileEntityPowerSource tile)
+                tile.SyncPowerStats(source);
 
         watch.Stop();
 
@@ -369,7 +372,7 @@ public class OcbPowerManager : PowerManagerBase
                                     solar.StackPower -= (ushort)(
                                         GetSlotPowerByQuality(slot.itemValue,
                                             PowerPerPanel, PowerPerPanelDefault));
-                                    solar.TileEntity?.MarkChanged();
+                                    solar.StatsSyncPending = true;
                                     break; // Only decrement one per tick
                                 }
                             }

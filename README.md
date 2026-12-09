@@ -192,6 +192,11 @@ is no power source that doesn't need maintenance in real life. By default,
 the items should need repair after around 10 in game days. You can tweak
 this under power game settings and also fully disable it.
 
+Wind production can exceed 100% due to the height bonus. The displayed
+percentage includes this bonus, while the meter remains full above 100%.
+Multiplayer power-source statistics refresh after grid calculations, including
+when the source is off.
+
 ## Implementation details (devs only)
 
 Here I will go a bit more into the implementation details.
@@ -255,6 +260,7 @@ basic information about all grids (most notably the average update time):
 
 ### Unreleased
 
+- Synchronize completed power statistics in multiplayer
 - Synchronize battery charging settings independently in multiplayer
 - Show wind production above 100 percent when the height bonus applies
 - Stop solar generation at night and update running sounds with light
