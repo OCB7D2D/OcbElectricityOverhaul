@@ -1,33 +1,19 @@
 <configs patcher-version="7">
 	<modif condition="UndeadLegacy_CoreModule">
-		<echo log="EO: Inlcuding Undead Legacy patches"/>
-		<echo log="EO: Ensure mod loads last to work properly!"/>
-		<echo error="EO: No Undead Legacy Support for V1 yet"/>
-		<modinc path="windows.a20.ulm.xml"/>
+		<echo warn="EO: Not tested with or made compatible with Undead Legacy"/>
 	</modif>
-	<modelsif condition="DarknessFallsCore≥5.0.0">
-		<echo log="EO: Inlcuding Darkness Falls 5 patches"/>
-		<echo error="EO: No Darkness Falls Support for V1 yet"/>
-		<modinc path="windows.a21.df.xml"/>
-	</modelsif>
-	<modelsif condition="Darkness Falls Core≥4.1.0">
-		<echo log="EO: Inlcuding Darkness Falls 4.1 patches"/>
-		<echo error="EO: No Darkness Falls Support for V1 yet"/>
-		<modinc path="windows.a20.df.xml"/>
-	</modelsif>
-	<modelsif condition="zz_TraderNetwork_MoreJobs_Rebirth">
-		<echo log="EO: Inlcuding Rebirth patches"/>
-		<echo log="EO: Ensure mod loads last to work properly!"/>
-		<echo error="EO: No Rebirth Support for V1 yet"/>
-		<modinc path="windows.a20.df.xml"/>
-	</modelsif>
-	<modelsif condition="0-RHCore">
-		<echo log="EO: Inlcuding Ravenhearst patches"/>
-		<echo log="EO: Ensure mod loads last to work properly!"/>
-		<echo error="EO: No Ravenhearst Support for V1 yet"/>
-		<modinc path="windows.a20.rh.xml"/>
-	</modelsif>
-	<modelse>
-		<modinc path="windows.v3.xml"/>
-	</modelse>
+	<modif condition="DarknessFallsCore">
+		<echo warn="EO: Not tested with or made compatible with Darkness Falls"/>
+	</modif>
+	<modif condition="Darkness Falls Core">
+		<echo warn="EO: Not tested with or made compatible with Darkness Falls"/>
+	</modif>
+	<modif condition="zz_TraderNetwork_MoreJobs_Rebirth">
+		<echo warn="EO: Not tested with or made compatible with Rebirth"/>
+	</modif>
+	<modif condition="0-RHCore">
+		<echo warn="EO: Not tested with or made compatible with Ravenhearst"/>
+	</modif>
+
+	<modinc path="windows.v3.xml"/>
 </configs>

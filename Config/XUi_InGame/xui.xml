@@ -1,9 +1,3 @@
 <configs patcher-version="7">
-	<modif condition="UndeadLegacy_CoreModule">
-		<echo error="EO: No Undead Legacy Support and V1 yet"/>
-		<modinc path="xui.a20.ulm.xml"/>
-	</modif>
-	<modelse>
-		<modinc path="xui.v1.xml"/>
-	</modelse>
+	<modinc path="xui.v3.xml"/>
 </configs>
