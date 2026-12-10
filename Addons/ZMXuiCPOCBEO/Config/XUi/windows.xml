@@ -1,4 +1,4 @@
-<configs>
+<configs patcher-version="8">
 
 	<!-- For this to work we need Electricity Overhaul Mod available -->
 	<!-- By directly embedding the code we run into the same issue -->

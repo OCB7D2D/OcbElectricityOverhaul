@@ -1,4 +1,4 @@
-<configs patcher-version="7">
+<configs patcher-version="8">
 	<modif condition="UndeadLegacy_CoreModule">
 		<echo warn="EO: Not tested with or made compatible with Undead Legacy"/>
 	</modif>
