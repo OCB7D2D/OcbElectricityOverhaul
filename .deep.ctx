@@ -1,0 +1,9 @@
+Electricity Overhaul is a mod for the survival game 7 Days to Die. These texts appear in game settings, electrical device windows, power-grid statistics and hover tooltips. Short statistic labels appear beside numeric watt readings in narrow UI panels; tooltips provide the detailed explanations.
+
+A power grid is a connected electrical network of generators, battery banks, wires and powered devices. The Devices statistic describes electrical power supplied to connected devices compared with their total power demand. Battery charging has separate power supply and demand statistics.
+
+Battery banks store energy in rechargeable batteries. The label Charging describes electrical power currently used to recharge batteries, measured in watts. Battery charge-level messages instead describe how full the batteries are. Charging can draw power from solar cells, fueled generators or other battery banks.
+
+Solar cells, wind turbines and diesel engines generate electricity. Watts per fuel use is the electrical output produced per unit of fuel consumed. Watts per battery use is the electrical output obtained per unit of battery charge used. Base watts describe the output of one installed cell, engine or battery before quality and configuration modifiers.
+
+A power tooltip shows current power divided by maximum power, both in watts. Percentages describe light exposure, wind strength, fuel level or battery charge. Installed power-source items wear out over time. Repair warnings distinguish critical condition requiring immediate repair, poor condition requiring urgent repair, and worn condition requiring repair soon. The Power settings category concerns electricity.
