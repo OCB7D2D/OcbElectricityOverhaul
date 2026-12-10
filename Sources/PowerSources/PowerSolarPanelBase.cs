@@ -1,5 +1,4 @@
 ﻿using Audio;
-using System.IO;
 using UnityEngine;
 
 // ####################################################################
@@ -138,7 +137,7 @@ public abstract class PowerSolarPanelBase : OcbPowerSource
     // ####################################################################
     // ####################################################################
 
-    public override void read(BinaryReader _br, byte _version)
+    public override void read(System.IO.BinaryReader _br, byte _version)
     {
         base.read(_br, _version);
         if (OcbPowerManager.Instance.
@@ -146,7 +145,7 @@ public abstract class PowerSolarPanelBase : OcbPowerSource
         this.sunLight = _br.ReadByte();
     }
 
-    public override void write(BinaryWriter _bw)
+    public override void write(System.IO.BinaryWriter _bw)
     {
         base.write(_bw);
         _bw.Write(this.sunLight);

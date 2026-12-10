@@ -1,6 +1,5 @@
 ﻿using HarmonyLib;
 using System.Collections.Generic;
-using System.IO;
 using System.Xml.Linq;
 using UnityEngine;
 using XMLData.Parsers;
@@ -65,7 +64,7 @@ public class OcbPowerSource : PowerSource
     // ####################################################################
     // ####################################################################
 
-    public override void read(BinaryReader _br, byte _version)
+    public override void read(System.IO.BinaryReader _br, byte _version)
     {
         base.read(_br, _version);
         // We resolve enum dynamically on runtime, since we don't want to
@@ -89,7 +88,7 @@ public class OcbPowerSource : PowerSource
     // ####################################################################
     // ####################################################################
 
-    public override void write(BinaryWriter _bw)
+    public override void write(System.IO.BinaryWriter _bw)
     {
         base.write(_bw);
         if (OcbPowerManager.StoreVanillaMap) return;

@@ -1,6 +1,4 @@
-﻿using System.IO;
-
-// ####################################################################
+﻿// ####################################################################
 // This file is a verbatim copy of the decompiled original class.
 // We only changed certain accessor types, e.g. made them public.
 // Implement changes/adjustements in the specialized class.
@@ -29,13 +27,13 @@ public class PowerGeneratorBase : OcbPowerSource
     // ####################################################################
     // ####################################################################
 
-    public override void read(BinaryReader _br, byte _version)
+    public override void read(System.IO.BinaryReader _br, byte _version)
     {
         base.read(_br, _version);
         this.CurrentFuel = _br.ReadUInt16();
     }
 
-    public override void write(BinaryWriter _bw)
+    public override void write(System.IO.BinaryWriter _bw)
     {
         base.write(_bw);
         _bw.Write(this.CurrentFuel);

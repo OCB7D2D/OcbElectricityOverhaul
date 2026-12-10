@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.IO;
 using UnityEngine;
 using XMLData.Parsers;
 using static OCB.ElectricityUtils;
@@ -58,7 +57,7 @@ public class OcbPowerManager : PowerManagerBase
     // ####################################################################
     // ####################################################################
 
-    public override void Read(BinaryReader br)
+    public override void Read(System.IO.BinaryReader br)
     {
         // Note: we can't use `PeekChar`, as it is unicode aware
         // This implementation also works on non-seekable streams
@@ -78,7 +77,7 @@ public class OcbPowerManager : PowerManagerBase
         base.Read(br, header);
     }
 
-    public override void Write(BinaryWriter bw)
+    public override void Write(System.IO.BinaryWriter bw)
     {
         if (StoreVanillaMap == false)
         {
