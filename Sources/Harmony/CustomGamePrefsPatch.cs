@@ -49,7 +49,7 @@ static public class CustomGamePrefsPatch
     {
         NewBoolean("PreferFuelOverBattery", ElectricityUtils.PreferFuelOverBatteryDefault),
         NewInteger("BatteryPowerPerUse", ElectricityUtils.BatteryPowerPerUseDefault),
-        NewInteger("DegradationFactor", ElectricityUtils.DegradationFactor),
+        NewInteger("DegradationFactor", ElectricityUtils.DegradationFactorDefault),
         NewInteger("FuelPowerPerUse", ElectricityUtils.FuelPowerPerUseDefault),
         NewInteger("PowerPerPanel", ElectricityUtils.PowerPerPanelDefault),
         NewInteger("PowerPerEngine", ElectricityUtils.PowerPerEngineDefault),
@@ -57,6 +57,7 @@ static public class CustomGamePrefsPatch
         NewInteger("MinPowerForCharging", ElectricityUtils.MinPowerForChargingDefault),
         NewInteger("BatteryChargePercentFull", ElectricityUtils.BatteryChargePercentFullDefault),
         NewInteger("BatteryChargePercentEmpty", ElectricityUtils.BatteryChargePercentEmptyDefault),
+        NewInteger(SandboxOptionsPatch.MigrationPreference, 0),
     };
 
     // ####################################################################

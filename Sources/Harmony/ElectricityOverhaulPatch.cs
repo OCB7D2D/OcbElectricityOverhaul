@@ -17,6 +17,7 @@ public class ElectricityOverhaulPatch : IModApi
         harmony.PatchAll(Assembly.GetExecutingAssembly());
         // Extend static data for new custom game prefs
         CustomGamePrefsPatch.InitCustomGamePrefs();
+        SandboxOptionsPatch.Init();
     }
 
     // ####################################################################

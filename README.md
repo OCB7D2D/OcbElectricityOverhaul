@@ -69,6 +69,19 @@ Every download there helps me to buy stuff for mod development.
 Otherwise please use one of the [official releases][6] here.  
 Only clone or download the repo if you know what you do!
 
+## World settings (V3.4)
+
+Configure the ten Power options in **Sandbox > Power**, after Tasks and before Misc.
+They use the native presets and copy/paste settings codes. Existing shared sandbox
+codes retain their original meaning; codes without Power settings use the mod's
+defaults. Keep the mod installed on both server and clients when sharing Power settings.
+
+Existing worlds and last-used new-world settings migrate their old Power selections
+when loaded. Saving keeps legacy values and a migration marker, so importing a code
+or resetting Power to defaults does not restore stale settings on the next load.
+Dedicated-server `Config/misc.xml` overrides still take precedence and are not part
+of the shared sandbox code.
+
 ## Multi-player (Dedicated Server) support
 
 This Mod should work with dedicated servers, although the new algorithm
@@ -260,6 +273,7 @@ basic information about all grids (most notably the average update time):
 
 ### Unreleased
 
+- Move Power settings into native sandbox presets and shared settings codes
 - Synchronize completed power statistics in multiplayer
 - Synchronize battery charging settings independently in multiplayer
 - Show wind production above 100 percent when the height bonus applies
