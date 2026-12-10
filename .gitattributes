@@ -5,6 +5,9 @@
 # to native line endings on checkout.
 
 # Declare files that will always have LF line endings on checkout.
+*.shader text eol=lf
+*.cginc text eol=lf
+*.meta text eol=lf
 *.html text eol=lf
 *.md text eol=lf
 *.pm text eol=lf
@@ -25,3 +28,15 @@
 *.gif binary
 *.png binary
 *.jpg binary
+*.jpeg binary
+*.tga binary
+*.psd binary
+*.fbx binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.flac binary
+*.dll binary
+*.exe binary
+*.unity3d binary
+*.zip binary
