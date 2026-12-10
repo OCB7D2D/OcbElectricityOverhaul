@@ -1,4 +1,4 @@
-# OCB Electricity Overhaul Mod - 7 Days to Die (V2.3) Addon
+# OCB Electricity Overhaul Mod - 7 Days to Die (V3.4) Addon
 
 Electricity done better! Enables to connect multiple power sources to
 each other. Every power item can still only have one parent connection
@@ -271,7 +271,7 @@ basic information about all grids (most notably the average update time):
 
 ## Changelog
 
-### Unreleased
+### Version 2.3.0
 
 - Prevent grid production totals from overflowing
 - Move Power settings into native sandbox presets and shared settings codes
