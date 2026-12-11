@@ -73,9 +73,10 @@ public class ElectricityOverhaulPatch : IModApi
             yield return AccessTools.Method(typeof(BlockBatteryBank), "CreateTileEntity");
             yield return AccessTools.Method(typeof(BlockGenerator), "CreateTileEntity");
             yield return AccessTools.Method(typeof(BlockSolarPanel), "CreateTileEntity");
-            yield return AccessTools.Method(typeof(TileEntity), "Instantiate");
+            yield return AccessTools.Method(typeof(TileEntity), "InstantiateFromRead");
             yield return AccessTools.Method(typeof(XUiC_PowerSourceStats), "BtnRefuel_OnPress");
             yield return AccessTools.Method(typeof(RegionFileManager), "RemovePersistentDataForChunks");
+            yield return AccessTools.Method(typeof(RegionFileManager), "CheckPersistentData");
         }
 
         static IEnumerable<CodeInstruction> Transpiler(

@@ -72,6 +72,16 @@ static public class CustomGamePrefsPatch
             ConvertAll(CustomPrefs, x => x.defaultValue));
         GamePrefs.s_propertyList = prefs;
         GamePrefs.Instance.propertyValues = defaults;
+        Array.Resize(ref GamePrefs.sandboxReferences, defaults.Length);
+
+        var cache = EnumUtils.EnumInfoCache<EnumGamePrefs>.Instance;
+        foreach (var entry in Name2Int)
+        {
+            var pref = (EnumGamePrefs)entry.Value;
+            cache.enumToName[pref] = entry.Key;
+            cache.nameToEnumCaseSensitive[entry.Key] = pref;
+            cache.nameToEnumCaseInsensitive[entry.Key] = pref;
+        }
     }
 
     // ####################################################################

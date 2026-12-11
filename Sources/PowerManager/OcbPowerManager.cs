@@ -57,7 +57,7 @@ public class OcbPowerManager : PowerManagerBase
     // ####################################################################
     // ####################################################################
 
-    public override void Read(System.IO.BinaryReader br)
+    public override void Read(PooledBinaryReader br)
     {
         // Note: we can't use `PeekChar`, as it is unicode aware
         // This implementation also works on non-seekable streams
@@ -77,7 +77,7 @@ public class OcbPowerManager : PowerManagerBase
         base.Read(br, header);
     }
 
-    public override void Write(System.IO.BinaryWriter bw)
+    public override void Write(PooledBinaryWriter bw)
     {
         if (StoreVanillaMap == false)
         {
@@ -318,8 +318,8 @@ public class OcbPowerManager : PowerManagerBase
 
         // No idea what this does exactly, copied from vanilla code
         // Note: seems to be only used by `TileEntityPoweredRangedTrap`
-        for (int index = 0; index < ClientUpdateList.Count; ++index)
-            ClientUpdateList[index].ClientUpdate();
+        foreach (TileEntityPoweredBlock tileEntity in ClientUpdateList)
+            tileEntity.ClientUpdate();
 
     }
 

@@ -28,7 +28,7 @@ public class PowerManagerBase
     protected float updateTime;
     protected float saveTime = 120f;
     protected ThreadManager.ThreadInfo dataSaveThreadInfo;
-    public List<TileEntityPoweredBlock> ClientUpdateList = new List<TileEntityPoweredBlock>();
+    public HashSet<TileEntityPoweredBlock> ClientUpdateList = new HashSet<TileEntityPoweredBlock>();
 
     // ####################################################################
     // ####################################################################
@@ -87,8 +87,8 @@ public class PowerManagerBase
                 this.SavePowerManager();
             }
         }
-        for (int index = 0; index < this.ClientUpdateList.Count; ++index)
-            this.ClientUpdateList[index].ClientUpdate();
+        foreach (TileEntityPoweredBlock tileEntity in this.ClientUpdateList)
+            tileEntity.ClientUpdate();
     }
 
     // ####################################################################
@@ -125,7 +125,7 @@ public class PowerManagerBase
                 using (PooledBinaryReader br = MemoryPools.poolBinaryReader.AllocSync(false))
                 {
                     br.SetBaseStream(_stream);
-                    this.Read((BinaryReader)br);
+                    this.Read(br);
                 }
             }
         }
@@ -146,7 +146,7 @@ public class PowerManagerBase
                 using (PooledBinaryReader br = MemoryPools.poolBinaryReader.AllocSync(false))
                 {
                     br.SetBaseStream(_stream);
-                    this.Read((BinaryReader)br);
+                    this.Read(br);
                 }
             }
         }
@@ -164,7 +164,7 @@ public class PowerManagerBase
         using (PooledBinaryWriter bw = MemoryPools.poolBinaryWriter.AllocSync(false))
         {
             bw.SetBaseStream((Stream)expandableMemoryStream);
-            this.Write((BinaryWriter)bw);
+            this.Write(bw);
         }
         this.dataSaveThreadInfo = ThreadManager.StartThread("silent_powerDataSave", (ThreadManager.ThreadFunctionDelegate)null, new ThreadManager.ThreadFunctionLoopDelegate(this.savePowerDataThreaded), (ThreadManager.ThreadFunctionEndDelegate)null, _parameter: ((object)expandableMemoryStream));
     }
@@ -172,7 +172,7 @@ public class PowerManagerBase
     // ####################################################################
     // ####################################################################
 
-    public virtual void Write(BinaryWriter bw)
+    public virtual void Write(PooledBinaryWriter bw)
     {
         bw.Write(PowerManagerBase.FileVersion);
         bw.Write(this.Circuits.Count);
@@ -183,9 +183,9 @@ public class PowerManagerBase
         }
     }
 
-    public virtual void Read(BinaryReader br) => Read(br, br.ReadByte());
+    public virtual void Read(PooledBinaryReader br) => Read(br, br.ReadByte());
 
-    public void Read(BinaryReader br, byte header)
+    public void Read(PooledBinaryReader br, byte header)
     {
         // Also set legacy FileVersion (play safe)
         PowerManager.FileVersion = header;
@@ -246,26 +246,30 @@ public class PowerManagerBase
         this.PowerItemDictionary.Remove(node.Position);
     }
 
+    public void FindPowerItems(Func<PowerItem, bool> predicate, List<PowerItem> results)
+    {
+        foreach (PowerItem item in this.PowerItemDictionary.Values)
+        {
+            if (predicate(item))
+                results.Add(item);
+        }
+    }
+
+    public void SetTileEntityUpdate(TileEntityPoweredBlock tileEntity, bool shouldUpdate)
+    {
+        if (shouldUpdate)
+            this.ClientUpdateList.Add(tileEntity);
+        else
+            this.ClientUpdateList.Remove(tileEntity);
+    }
+
     public void RemoveUnloadedPowerNodes(ICollection<long> _chunks)
     {
-        int num1 = 0;
-        int count = this.PowerItemDictionary.Count;
-        List<Vector3i> span = new List<Vector3i>(count);
-        foreach (KeyValuePair<Vector3i, PowerItem> powerItem in this.PowerItemDictionary)
-        {
-            long num2 = WorldChunkCache.MakeChunkKey(World.toChunkXZ(powerItem.Key.x), World.toChunkXZ(powerItem.Key.z));
-            foreach (long chunk in (IEnumerable<long>)_chunks)
-            {
-                if (chunk == num2)
-                    span[num1++] = powerItem.Key;
-            }
-        }
-        for (int index = 0; index < num1; ++index)
-        {
-            PowerItem node;
-            if (this.PowerItemDictionary.TryGetValue(span[index], out node))
-                this.RemovePowerNode(node);
-        }
+        List<PowerItem> nodes = new List<PowerItem>();
+        this.FindPowerItems(item => _chunks.Contains(WorldChunkCache.MakeChunkKey(
+            World.toChunkXZ(item.Position.x), World.toChunkXZ(item.Position.z))), nodes);
+        foreach (PowerItem node in nodes)
+            this.RemovePowerNode(node);
     }
 
     // ####################################################################

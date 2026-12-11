@@ -1,0 +1,7 @@
+<configs>
+	<setattribute xpath="/xui/window_group[@name='powersource']" name="controller">XUiC_OcbPowerSourceWindowGroup, ElectricityOverhaul</setattribute>
+
+	<insertBefore xpath="/xui/window_group[@name='powersource']/window[@name='windowNonPagingHeader']">
+		<window name="windowOcbPowerSourceStats"/>
+	</insertBefore>
+</configs>

@@ -252,6 +252,10 @@ basic information about all grids (most notably the average update time):
 
 ## Changelog
 
+### Unreleased
+
+- Update compatibility for 7 Days to Die V3.4
+
 ### Version 2.2.3
 
 - Add patch for newly added method

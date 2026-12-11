@@ -64,7 +64,7 @@ public class OcbPowerSource : PowerSource
     // ####################################################################
     // ####################################################################
 
-    public override void read(System.IO.BinaryReader _br, byte _version)
+    public override void read(PooledBinaryReader _br, byte _version)
     {
         base.read(_br, _version);
         // We resolve enum dynamically on runtime, since we don't want to
@@ -88,7 +88,7 @@ public class OcbPowerSource : PowerSource
     // ####################################################################
     // ####################################################################
 
-    public override void write(System.IO.BinaryWriter _bw)
+    public override void write(PooledBinaryWriter _bw)
     {
         base.write(_bw);
         if (OcbPowerManager.StoreVanillaMap) return;
@@ -201,7 +201,7 @@ public class OcbPowerSource : PowerSource
     [HarmonyPatch("RefreshPowerStats")]
     public class PowerSource_RefreshPowerStats
     {
-        static void Postfix(PowerSolarPanel __instance)
+        static void Postfix(PowerSource __instance)
         {
             Block block = Block.list[__instance.BlockID];
             if (!block.Properties.Values.ContainsKey("MaxPower")) return;

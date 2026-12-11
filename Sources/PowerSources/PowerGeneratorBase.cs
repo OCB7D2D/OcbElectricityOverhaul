@@ -27,13 +27,13 @@ public class PowerGeneratorBase : OcbPowerSource
     // ####################################################################
     // ####################################################################
 
-    public override void read(System.IO.BinaryReader _br, byte _version)
+    public override void read(PooledBinaryReader _br, byte _version)
     {
         base.read(_br, _version);
         this.CurrentFuel = _br.ReadUInt16();
     }
 
-    public override void write(System.IO.BinaryWriter _bw)
+    public override void write(PooledBinaryWriter _bw)
     {
         base.write(_bw);
         _bw.Write(this.CurrentFuel);
