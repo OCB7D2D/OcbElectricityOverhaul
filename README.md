@@ -273,6 +273,7 @@ basic information about all grids (most notably the average update time):
 
 ### Unreleased
 
+- Prevent grid production totals from overflowing
 - Move Power settings into native sandbox presets and shared settings codes
 - Synchronize completed power statistics in multiplayer
 - Synchronize battery charging settings independently in multiplayer

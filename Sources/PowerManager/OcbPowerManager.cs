@@ -137,7 +137,7 @@ public class OcbPowerManager : PowerManagerBase
     // very big). We only are able to work off 0.16f per
     // call, but at least we are perfectly quantized.
 
-    public void CollectGridChidren(OcbPowerSource root)
+    public void CollectGridChildren(OcbPowerSource root)
     {
         collect.Enqueue(root);
         while (collect.Count > 0)
@@ -183,7 +183,7 @@ public class OcbPowerManager : PowerManagerBase
             // Update each grid at a different frame
             Grids[i].UpdateTime = Interval / Grids.Count * i;
             // Collect sources and triggers
-            CollectGridChidren(Grids[i]);
+            CollectGridChildren(Grids[i]);
         }
     }
 
@@ -716,7 +716,8 @@ public class OcbPowerManager : PowerManagerBase
         Queue<OcbPowerSource> subnodes = new Queue<OcbPowerSource>();
 
         // Range of ushort is up to 65'535
-        ushort power = (ushort)(lendable);
+        lendable = Mathf.Clamp(lendable, 0, ushort.MaxValue);
+        ushort power = (ushort)lendable;
 
         // Register the max grid production
         root.MaxGridProduction = (ushort)lendable;

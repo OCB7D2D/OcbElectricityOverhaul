@@ -257,8 +257,8 @@ public class PowerManagerBase
 
     public void RemovePowerNode(PowerItem node)
     {
-        foreach (PowerItem child in new List<PowerItem>((IEnumerable<PowerItem>)node.Children))
-            this.SetParent(child, (PowerItem)null);
+        while (node.Children.Count > 0)
+            this.SetParent(node.Children[0], (PowerItem)null);
         this.SetParent(node, (PowerItem)null);
         this.Circuits.Remove(node);
         if (node is OcbPowerSource)
@@ -314,11 +314,14 @@ public class PowerManagerBase
         child.SendHasLocalChangesToRoot();
     }
 
-    private bool CircularParentCheck(PowerItem Parent, PowerItem Child)
+    private bool CircularParentCheck(PowerItem parent, PowerItem child)
     {
-        if (Parent == Child)
-            return true;
-        return Parent != null && Parent.Parent != null && this.CircularParentCheck(Parent.Parent, Child);
+        for (PowerItem item = parent; item != null; item = item.Parent)
+        {
+            if (item == child)
+                return true;
+        }
+        return false;
     }
 
     public virtual void RemoveParent(PowerItem node)
@@ -357,8 +360,11 @@ public class PowerManagerBase
     // ####################################################################
     // ####################################################################
 
-    public PowerItem GetPowerItemByWorldPos(Vector3i position) => PowerItemDictionary
-        .ContainsKey(position) ? this.PowerItemDictionary[position] : (PowerItem)null;
+    public PowerItem GetPowerItemByWorldPos(Vector3i position)
+    {
+        PowerItemDictionary.TryGetValue(position, out PowerItem item);
+        return item;
+    }
 
     // ####################################################################
     // ####################################################################
