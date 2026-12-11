@@ -1,30 +1,54 @@
 name: OcbElectricityOverhaul
 
 on:
-  create:
-    tags:
-      - "[0-9]+.[0-9]+.[0-9]+"
   push:
     branches:
       - master
       - develop
       - main
+    tags:
+      - "[0-9]*.[0-9]*.[0-9]*"
+  release:
+    types: [published]
+
+env:
+  GAME_VERSION: 'V3.4'
 
 jobs:
 
   compile:
+    if: github.event_name == 'push'
     runs-on: windows-latest
     name: Windows MSVC build
 
     steps:
     - name: Check out repository code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
     - name: Call OCB7D2D compiler action
       uses: OCB7D2D/OcbModCompiler@master
       with:
-        v7d2d: 'V2.3'
+        v7d2d: ${{ env.GAME_VERSION }}
+        compiler: msbuild
         name: "OcbElectricityOverhaul"
         version: "${{ github.ref_name }}"
         token: "${{ secrets.GITHUB_TOKEN }}"
         OCBTOKEN: "${{ secrets.OCBTOKEN }}"
-        release: ${{ github.event_name == 'create' && github.event.ref_type == 'tag' }}
+        release: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/') }}
+
+  nexus-release:
+    if: github.event_name == 'release' && !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    concurrency:
+      group: nexus-release
+      cancel-in-progress: false
+    steps:
+    - name: Publish to Nexus Mods
+      uses: OCB7D2D/OcbNexusRelease7D2D@master
+      with:
+        game_version: ${{ env.GAME_VERSION }}
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        api_key: ${{ secrets.NEXUSMODS_API_KEY }}
+        mod_id: '4548370368177'
+        file_id: '2250070'

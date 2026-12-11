@@ -1,149 +1,79 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>build\obj\$(MSBuildProjectName)</BaseIntermediateOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <SourceRoot Include="$(MSBuildThisFileDirectory)" />
+  </ItemGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
   <PropertyGroup>
     <PATH_7D2D_MANAGED Condition=" '$(PATH_7D2D_MANAGED)' == '' ">..\..\7DaysToDie_Data\Managed</PATH_7D2D_MANAGED>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <BaseIntermediateOutputPath>build\obj\$(AssemblyName)</BaseIntermediateOutputPath>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{4F8E6DFB-FEA1-4166-A773-C2254646C306}</ProjectGuid>
-    <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>ElectricityOverhaul</RootNamespace>
     <AssemblyName>ElectricityOverhaul</AssemblyName>
-    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
+    <AssemblyTitle>OcbElectricityOverhaul</AssemblyTitle>
+    <Product>OCB Electricity Overhaul</Product>
+    <Copyright>Copyright © Marcel Greter 2021-2026</Copyright>
+    <TargetFramework>net48</TargetFramework>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <Deterministic>true</Deterministic>
+    <EnableSourceLink>false</EnableSourceLink>
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DisableImplicitFrameworkDefines>true</DisableImplicitFrameworkDefines>
+    <DisableImplicitConfigurationDefines>true</DisableImplicitConfigurationDefines>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
     <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
     <OutputPath>build\bin\Debug\</OutputPath>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <PostBuildEvent>
-      copy /Y /B "$(AssemblyName).dll" "..\..\..\$(AssemblyName).dll"
-    </PostBuildEvent>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
     <OutputPath>build\bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <PostBuildEvent>
-      copy /Y /B "$(AssemblyName).dll" "..\..\..\$(AssemblyName).dll"
-    </PostBuildEvent>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="mscorlib">
-      <HintPath>$(PATH_7D2D_MANAGED)\mscorlib.dll</HintPath>
-    </Reference>
-    <Reference Include="0Harmony">
-      <HintPath>$(PATH_7D2D_MANAGED)\0Harmony.dll</HintPath>
-    </Reference>
-    <Reference Include="Assembly-CSharp">
-      <HintPath>$(PATH_7D2D_MANAGED)\Assembly-CSharp.dll</HintPath>
-    </Reference>
-    <Reference Include="LogLibrary">
-      <HintPath>$(PATH_7D2D_MANAGED)\LogLibrary.dll</HintPath>
-    </Reference>
-    <Reference Include="System">
-      <HintPath>$(PATH_7D2D_MANAGED)\System.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Core">
-      <HintPath>$(PATH_7D2D_MANAGED)\System.Core.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Xml.Linq">
-      <HintPath>$(PATH_7D2D_MANAGED)\System.Xml.Linq.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Data.DataSetExtensions">
-      <HintPath>$(PATH_7D2D_MANAGED)\System.Data.DataSetExtensions.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Data">
-      <HintPath>$(PATH_7D2D_MANAGED)\System.Data.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Xml">
-      <HintPath>$(PATH_7D2D_MANAGED)\System.Xml.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine">
-      <HintPath>$(PATH_7D2D_MANAGED)\UnityEngine.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.AudioModule">
-      <HintPath>$(PATH_7D2D_MANAGED)\UnityEngine.AudioModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.CoreModule">
-      <HintPath>$(PATH_7D2D_MANAGED)\UnityEngine.CoreModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.AnimationModule">
-      <HintPath>$(PATH_7D2D_MANAGED)\UnityEngine.AnimationModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.PhysicsModule">
-      <HintPath>$(PATH_7D2D_MANAGED)\UnityEngine.PhysicsModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.InputModule">
-      <HintPath>$(PATH_7D2D_MANAGED)\UnityEngine.InputModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.InputLegacyModule">
-      <HintPath>$(PATH_7D2D_MANAGED)\UnityEngine.InputLegacyModule.dll</HintPath>
-    </Reference>
-    <Reference Include="InControl">
-      <HintPath>$(PATH_7D2D_MANAGED)\InControl.dll</HintPath>
+    <Reference Include="0Harmony;Assembly-CSharp;mscorlib;LogLibrary;System;System.Core;
+                        System.Xml;System.Xml.Linq;UnityEngine.CoreModule">
+      <HintPath>$(PATH_7D2D_MANAGED)\%(Identity).dll</HintPath>
+      <Private>False</Private>
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Config\items.xml" />
-    <Content Include="Config\Localization.txt" />
-    <Content Include="Config\misc.xml" />
-    <Content Include="Config\XUi\windows.a21.xml" />
-    <Content Include="Config\XUi\windows.a20.xml" />
-    <Content Include="Config\XUi\windows.a20.ulm.xml" />
-    <Content Include="Config\XUi\windows.xml" />
-    <Content Include="Config\XUi\xui.a21.xml" />
-    <Content Include="Config\XUi\xui.a20.ulm.xml" />
-    <Content Include="Config\XUi\xui.a20.xml" />
-    <Content Include="Config\XUi\xui.xml" />
-    <Content Include="Config\XUi_Menu\windows.a21.df.xml" />
-    <Content Include="Config\XUi_Menu\windows.a21.xml" />
-    <Content Include="Config\XUi_Menu\windows.a20.df.xml" />
-    <Content Include="Config\XUi_Menu\windows.a20.xml" />
-    <Content Include="Config\XUi_Menu\windows.a20.rh.xml" />
-    <Content Include="Config\XUi_Menu\windows.a20.ulm.xml" />
-    <Content Include="Config\XUi_Menu\windows.v2.xml" />
-    <Content Include="Config\XUi_Menu\windows.xml" />
-    <Content Include="Config\blocks.xml" />
+    <Content Include="Config\**\*" />
     <Content Include="ModInfo.xml" />
+    <UpToDateCheckInput Include="ModInfo.xml" />
+    <CustomAdditionalCompileInputs Include="ModInfo.xml" />
   </ItemGroup>
   <ItemGroup>
     <None Include="README.md" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Sources\Harmony\CustomActivationTextPatch.cs" />
-    <Compile Include="Sources\Harmony\CustomGamePrefsPatch.cs" />
-    <Compile Include="Sources\Harmony\ElectricityOverhaulPatch.cs" />
-    <Compile Include="Sources\Utils\HarmonyFieldProxy.cs" />
-    <Compile Include="Sources\Utils\HarmonyPropertyProxy.cs" />
-    <Compile Include="Sources\Utils\HarmonyUitls.cs" />
-    <Compile Include="Sources\Utils\ModXmlPatcher.cs" />
-    <Compile Include="Sources\Harmony\PowerDistributionPatch.cs" />
-    <Compile Include="Sources\Harmony\XUiPowerSourceStats.cs" />
-    <Compile Include="Sources\PowerManager\OcbElectricityUtils.cs" />
-    <Compile Include="Sources\PowerManager\PowerManagerBase.cs" />
-    <Compile Include="Sources\PowerSources\OcbPowerGenerator.cs" />
-    <Compile Include="Sources\PowerSources\OcbPowerBatteryBank.cs" />
-    <Compile Include="Sources\PowerSources\PowerBatteryBankBase.cs" />
-    <Compile Include="Sources\PowerSources\OcbPowerSolarPanel.cs" />
-    <Compile Include="Sources\PowerSources\PowerSolarPanelBase.cs" />
-    <Compile Include="Sources\PowerSources\PowerGeneratorBase.cs" />
-    <Compile Include="Sources\TileEntities\OcbTileEntityPowerSource.cs" />
-    <Compile Include="Sources\PowerManager\OcbPowerSource.cs" />
-    <Compile Include="Sources\PowerManager\OcbPowerManager.cs" />
-    <Compile Include="Sources\UI\XUiC_OcbPowerSourceStats.cs" />
-    <Compile Include="Sources\UI\XUiC_OcbPowerSourceWindowGroup.cs" />
+    <Compile Include="Sources\**\*.cs" />
   </ItemGroup>
-  <ItemGroup />
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+
+  <Target Name="SetAssemblyVersionsFromModInfo" BeforeTargets="GetAssemblyAttributes">
+    <XmlPeek XmlInputPath="$(MSBuildProjectDirectory)\ModInfo.xml" Query="/xml/Version/@value">
+      <Output TaskParameter="Result" PropertyName="_ModInfoVersion" />
+    </XmlPeek>
+    <Error Condition="'$(_ModInfoVersion)' == ''" Text="Could not read Version/@value from ModInfo.xml." />
+    <PropertyGroup>
+      <_FileVersionRevision Condition="'$(GITHUB_ACTIONS)' == 'true'">$(GITHUB_RUN_NUMBER)</_FileVersionRevision>
+      <_FileVersionRevision Condition="'$(GITHUB_ACTIONS)' != 'true'">0</_FileVersionRevision>
+    </PropertyGroup>
+    <Error Condition="'$(GITHUB_ACTIONS)' == 'true' and '$(_FileVersionRevision)' == ''" Text="GITHUB_RUN_NUMBER must be set in GitHub Actions." />
+    <PropertyGroup>
+      <AssemblyVersion>$(_ModInfoVersion).0</AssemblyVersion>
+      <FileVersion>$(_ModInfoVersion).$(_FileVersionRevision)</FileVersion>
+      <InformationalVersion>$(_ModInfoVersion)</InformationalVersion>
+    </PropertyGroup>
+  </Target>
+
+  <Target Name="CopyBuiltModAssembly" AfterTargets="Build" Condition="'$(DesignTimeBuild)' != 'true' and '$(SkipModAssemblyCopy)' != 'true'">
+    <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(MSBuildProjectDirectory)\$(TargetFileName)" SkipUnchangedFiles="true" />
+  </Target>
 </Project>
