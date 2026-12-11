@@ -86,7 +86,7 @@
         base.write(_bw, _eStreamMode);
         // Remove checks once everything works
         if (!(base.ClientData is OcbClientPowerData))
-            Log.Error("Not of type ClientPowerDataOcb");
+            Log.Error("[OcbElectricityOverhaul] Not of type ClientPowerDataOcb");
         // We assume this is valid if everything is ok
         var data = base.ClientData as OcbClientPowerData;
         switch (_eStreamMode)
@@ -102,7 +102,7 @@
                 break;
             default: // ToClient
                 if (!(base.PowerItem is OcbPowerSource))
-                    Log.Error("Not of type PowerSourceOcb");
+                    Log.Error("[OcbElectricityOverhaul] Not of type PowerSourceOcb");
                 var source = base.PowerItem as OcbPowerSource;
                 _bw.Write(source != null);
                 if (source == null) break;
@@ -141,7 +141,7 @@
         base.read(_br, _eStreamMode);
         // Remove checks once everything works
         if (!(base.ClientData is OcbClientPowerData))
-            Log.Error("Not of type ClientPowerDataOcb");
+            Log.Error("[OcbElectricityOverhaul] Not of type ClientPowerDataOcb");
         // We assume this is valid if everything is ok
         var data = base.ClientData as OcbClientPowerData;
         switch (_eStreamMode)
@@ -154,7 +154,7 @@
                 bool chargeFromGenerator = _br.ReadBoolean();
                 bool chargeFromBattery = _br.ReadBoolean();
                 if (!(base.PowerItem is OcbPowerSource))
-                    Log.Error("Not of type PowerSourceOcb");
+                    Log.Error("[OcbElectricityOverhaul] Not of type PowerSourceOcb");
                 var source = base.PowerItem as OcbPowerSource;
                 if ((changed & SolarChargeChanged) != 0)
                     source.ChargeFromSolar = data.ChargeFromSolar = chargeFromSolar;

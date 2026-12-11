@@ -12,7 +12,7 @@ public class ElectricityOverhaulPatch : IModApi
 
     public void InitMod(Mod mod)
     {
-        Log.Out("OCB Harmony Patch: " + GetType().ToString());
+        Log.Out("[OcbElectricityOverhaul] OCB Harmony Patch: " + GetType().ToString());
         Harmony harmony = new Harmony(GetType().ToString());
         harmony.PatchAll(Assembly.GetExecutingAssembly());
         // Extend static data for new custom game prefs
@@ -139,7 +139,7 @@ public class ElectricityOverhaulPatch : IModApi
                 }
             }
             // Give a debug message for now if a function does not require patching
-            if (!done) Log.Warning("DID NOT PATCH {1} {0}", method.DeclaringType, method.Name);
+            if (!done) Log.Warning("[OcbElectricityOverhaul] DID NOT PATCH {1} {0}", method.DeclaringType, method.Name);
             // Return the result
             return codes;
         }
@@ -154,9 +154,9 @@ public class ElectricityOverhaulPatch : IModApi
     {
         static void Postfix(PowerManager __instance)
         {
-            Log.Error("Something is trying to create old power manager!");
-            Log.Error("This means there is a fatal error bound to happen.");
-            Log.Error("Please report this with a full log to the developers.");
+            Log.Error("[OcbElectricityOverhaul] Something is trying to create old power manager!");
+            Log.Error("[OcbElectricityOverhaul] This means there is a fatal error bound to happen.");
+            Log.Error("[OcbElectricityOverhaul] Please report this with a full log to the developers.");
             throw new Exception("Suspicious old PowerManager instantiation");
         }
     }

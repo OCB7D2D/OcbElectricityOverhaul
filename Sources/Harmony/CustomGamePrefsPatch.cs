@@ -105,42 +105,4 @@ static public class CustomGamePrefsPatch
     // ####################################################################
     // ####################################################################
 
-    [HarmonyPatch(typeof(Enum))]
-    [HarmonyPatch("GetName")]
-    public class CustomEnums_EnumGetName
-    {
-        static bool Prefix(Type enumType, object value, ref string __result)
-        {
-            if (!(value is int idx)) return true;
-            if (enumType != typeof(EnumGamePrefs)) return true;
-            if (Int2Name.TryGetValue(idx, out __result))
-                return false;
-            return true;
-        }
-    }
-
-    // ####################################################################
-    // ####################################################################
-
-    [HarmonyPatch(typeof(Enum))]
-    [HarmonyPatch("Parse")]
-    [HarmonyPatch(new Type[] {
-        typeof(Type),
-        typeof(string),
-        typeof(bool) })]
-
-    public class CustomEnums_EnumParse
-    {
-        static bool Prefix(Type enumType, string value, ref object __result)
-        {
-            if (enumType != typeof(EnumGamePrefs)) return true;
-            if (Name2Int.TryGetValue(value, out __result))
-                return false;
-            return true;
-        }
-    }
-
-    // ####################################################################
-    // ####################################################################
-
 }

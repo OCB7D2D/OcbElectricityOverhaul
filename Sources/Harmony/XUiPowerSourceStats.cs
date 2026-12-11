@@ -242,7 +242,7 @@ public static class XUiPowerSourceStats
                 case "LocalChargingUsed": return GetLocalGridChargingUsed(te);
                 case "LightLevel": return GetLightLevel(te);
                 case "ushort.MaxValue": return ushort.MaxValue;
-                default: Log.Error("Invalid Filler Argument {0}", name); break;
+                default: Log.Error("[OcbElectricityOverhaul] Invalid Filler Argument {0}", name); break;
             }
             return -1;
         }

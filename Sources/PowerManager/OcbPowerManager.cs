@@ -42,9 +42,6 @@ public class OcbPowerManager : PowerManagerBase
     // ####################################################################
     // ####################################################################
 
-    static readonly HarmonyFieldProxy<bool> PowerItemHasLocalChanges =
-        new HarmonyFieldProxy<bool>(typeof(PowerItem), "hasChangesLocal");
-
 
     // ####################################################################
     // ####################################################################
@@ -65,9 +62,9 @@ public class OcbPowerManager : PowerManagerBase
         LoadVanillaMap = header != OcbHeader;
         if (LoadVanillaMap == true)
         {
-            Log.Warning("EO: Detected vanilla save without prior OCB Electricity Overhaul mod!");
-            Log.Warning("EO: Some values will be added and initialized with default values!");
-            Log.Warning("EO: The save file will not be compatible with vanilla anymore!");
+            Log.Warning("[OcbElectricityOverhaul] EO: Detected vanilla save without prior OCB Electricity Overhaul mod!");
+            Log.Warning("[OcbElectricityOverhaul] EO: Some values will be added and initialized with default values!");
+            Log.Warning("[OcbElectricityOverhaul] EO: The save file will not be compatible with vanilla anymore!");
         }
         else
         {
@@ -118,12 +115,12 @@ public class OcbPowerManager : PowerManagerBase
         base.LoadPowerManager();
 
         // Give one debug message for now (just to be sure we are running)
-        Log.Out("Loaded OCB PowerManager (" +
+        Log.Out("[OcbElectricityOverhaul] Loaded OCB PowerManager (" +
                 LoadVanillaMap + "/" + PreferFuelOverBattery + "/" +
                 BatteryPowerPerUse + "/" + MinPowerForCharging + ")");
-        Log.Out("  Factors " + FuelPowerPerUse + "/" + PowerPerPanel +
+        Log.Out("[OcbElectricityOverhaul]   Factors " + FuelPowerPerUse + "/" + PowerPerPanel +
                 "/" + PowerPerEngine + "/" + PowerPerBattery);
-        Log.Out("  Degradation: {0}%", DegradationFactor);
+        Log.Out("[OcbElectricityOverhaul]   Degradation: {0}%", DegradationFactor);
     }
 
     // ####################################################################
@@ -245,7 +242,7 @@ public class OcbPowerManager : PowerManagerBase
 
         // Once we reach this level, we certainly have an issue!
         if (watch.Elapsed.TotalMilliseconds > 20) Log.Warning(
-            "PowerManager took " + watch.Elapsed.TotalMilliseconds + " ms");
+            "[OcbElectricityOverhaul] PowerManager took " + watch.Elapsed.TotalMilliseconds + " ms");
 
         // For debugging purposes only (as exposed by electricity overhaul admin mod)
         // This is a simple approximation and should at least give a well enough
@@ -789,7 +786,7 @@ public class OcbPowerManager : PowerManagerBase
                     child.HandlePowerUpdate(used > 0);
                 }
 
-                PowerItemHasLocalChanges.Set(child, false);
+                child.hasChangesLocal = false;
             }
         }
 
@@ -824,7 +821,7 @@ public class OcbPowerManager : PowerManagerBase
         root.CurrentPower -= root.LastPowerUsed;
 
         // Not really used, but do it anyway
-        PowerItemHasLocalChanges.Set(root, false);
+        root.hasChangesLocal = false;
     }
 
     // ####################################################################
@@ -886,7 +883,7 @@ public class OcbPowerManager : PowerManagerBase
             // Try to borrow the power from all sources
             bank.ChargingUsed = BorrowPower(ref charged, bank);
             // Check if everything was calculated as expected
-            if (charged != 0) Log.Error("Phantom charging detected");
+            if (charged != 0) Log.Error("[OcbElectricityOverhaul] Phantom charging detected");
         }
 
     }
@@ -900,11 +897,11 @@ public class OcbPowerManager : PowerManagerBase
         // Bails out if already ticked
         ProcessPowerSource(source);
         // Following the vanilla code
-        if (!PowerItemHasLocalChanges.Get(source)) return;
+        if (!source.hasChangesLocal) return;
         // This disables e.g. the Motion Sensor trigger if needed
         // for (int index = 0; index < source.Children.Count; ++index)
         //     source.Children[index].HandlePowerUpdate(source.IsOn);
-        PowerItemHasLocalChanges.Set(source, false);
+        source.hasChangesLocal = false;
     }
 
     // ####################################################################

@@ -140,7 +140,7 @@ public static class SandboxOptionsPatch
 
         GamePrefs.Set(EnumGamePrefs.SandboxCode, preset.SandboxCode);
         GamePrefs.Set(EnumGamePrefs.SandboxPreset, SandboxOptionManager.CustomPresetName);
-        Log.Out("Migrated Electricity Overhaul world settings to Sandbox Power options");
+        Log.Out("[OcbElectricityOverhaul] Migrated Electricity Overhaul world settings to Sandbox Power options");
     }
 
     [HarmonyPatch(typeof(SandboxOptionManager), "SetupOptions")]

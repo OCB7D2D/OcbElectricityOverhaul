@@ -373,7 +373,7 @@ static class ModXmlPatcher
     private static void LogInvalidCondition(XAttribute condition, XmlFile patch, Exception ex)
     {
         IXmlLineInfo lineInfo = condition;
-        Log.Error("XML loader: Invalid condition '{0}' in '{1}' (line {2} at pos {3}): {4}",
+        Log.Error("[OcbElectricityOverhaul] XML loader: Invalid condition '{0}' in '{1}' (line {2} at pos {3}): {4}",
             condition.Value, patch == null ? "<unknown>" : patch.Filename,
             lineInfo.LineNumber, lineInfo.LinePosition, ex.Message);
     }
@@ -397,7 +397,7 @@ static class ModXmlPatcher
             {
                 LogInvalidCondition(condition, patch, ex);
                 if (ex is ConditionEvaluationException)
-                    Log.Exception(ex.InnerException);
+                    Log.Error("[OcbElectricityOverhaul] {0}", ex.InnerException);
                 return false;
             }
             return true;
@@ -417,7 +417,7 @@ static class ModXmlPatcher
         catch (ConditionEvaluationException ex)
         {
             LogInvalidCondition(condition, patch, ex);
-            Log.Exception(ex.InnerException);
+            Log.Error("[OcbElectricityOverhaul] {0}", ex.InnerException);
             return false;
         }
     }
@@ -780,7 +780,7 @@ static class ModXmlPatcher
     private static void LogIncludeError(string path, XmlFile parent, XElement element, Mod mod, string error)
     {
         IXmlLineInfo line = element;
-        Log.Error("XML loader: XML include '{0}' in '{1}' from mod '{2}' failed (line {3} at pos {4}): {5}. Include chain: {6}",
+        Log.Error("[OcbElectricityOverhaul] XML loader: XML include '{0}' in '{1}' from mod '{2}' failed (line {3} at pos {4}): {5}. Include chain: {6}",
             path, parent.Filename, mod.Name, line.LineNumber, line.LinePosition, error,
             string.Join(" -> ", context.IncludeChain.Concat(new[] { DescribeInclude(path, parent, element) })));
     }
@@ -842,7 +842,7 @@ static class ModXmlPatcher
             ex is NotSupportedException || ex is IndexOutOfRangeException || ex is InvalidOperationException)
         {
             LogIncludeError(path, parent, element, mod, ex.Message);
-            Log.Exception(ex);
+            Log.Error("[OcbElectricityOverhaul] {0}", ex);
             return false;
         }
     }
@@ -856,7 +856,7 @@ static class ModXmlPatcher
         if (node == null || xmlFile == null || xmlFile.XmlDoc == null ||
             patchXml == null || patchXml.XmlDoc == null || patchXml.XmlDoc.Root == null || mod == null)
         {
-            Log.Error("XML loader: Missing XML patch container, document or mod.");
+            Log.Error("[OcbElectricityOverhaul] XML loader: Missing XML patch container, document or mod.");
             return false;
         }
         int version = ReadPatcherVersion(patchXml);
@@ -864,7 +864,7 @@ static class ModXmlPatcher
             return false;
         if (version > PatcherVersion)
         {
-            Log.Error("XML loader: XML patch '{0}' requires unsupported patcher version {1} (available {2}).",
+            Log.Error("[OcbElectricityOverhaul] XML loader: XML patch '{0}' requires unsupported patcher version {1} (available {2}).",
                 patchXml.Filename, version, PatcherVersion);
             return false;
         }
@@ -880,7 +880,7 @@ static class ModXmlPatcher
         context.Strict |= version >= 8;
         if (context.Depth >= MaxPatchDepth)
         {
-            Log.Error("XML loader: XML patch '{0}' exceeds the maximum nesting depth of {1}.",
+            Log.Error("[OcbElectricityOverhaul] XML loader: XML patch '{0}' exceeds the maximum nesting depth of {1}.",
                 patchXml.Filename, MaxPatchDepth);
             context.Strict = previousStrict;
             if (ownsContext) context = null;
@@ -903,17 +903,17 @@ static class ModXmlPatcher
                     if (context.Strict) stack.IfClauseParsed = false;
                     foreach (XAttribute attr in child.Attributes())
                     {
-                        if (attr.Name == "log") Log.Out("{1}: {0}", attr.Value, xmlFile.Filename);
-                        if (attr.Name == "warn") Log.Warning("{1}: {0}", attr.Value, xmlFile.Filename);
-                        if (attr.Name == "error") Log.Error("{1}: {0}", attr.Value, xmlFile.Filename);
+                        if (attr.Name == "log") Log.Out("[OcbElectricityOverhaul] {1}: {0}", attr.Value, xmlFile.Filename);
+                        if (attr.Name == "warn") Log.Warning("[OcbElectricityOverhaul] {1}: {0}", attr.Value, xmlFile.Filename);
+                        if (attr.Name == "error") Log.Error("[OcbElectricityOverhaul] {1}: {0}", attr.Value, xmlFile.Filename);
                         if (attr.Name != "log" && attr.Name != "warn" && attr.Name != "error")
-                            Log.Warning("Echo has no valid name (log, warn or error)");
+                            Log.Warning("[OcbElectricityOverhaul] Echo has no valid name (log, warn or error)");
                     }
                 }
                 else if (!ApplyPatchEntry(xmlFile, patchXml, child, mod, ref stack))
                 {
                     IXmlLineInfo lineInfo = child;
-                    Log.Warning("XML patch for '{0}' from mod '{1}' did not apply: {2} (line {3} at pos {4})",
+                    Log.Warning("[OcbElectricityOverhaul] XML patch for '{0}' from mod '{1}' did not apply: {2} (line {3} at pos {4})",
                         xmlFile.Filename, mod.Name, child, lineInfo.LineNumber, lineInfo.LinePosition);
                     result = false;
                 }
@@ -940,7 +940,7 @@ static class ModXmlPatcher
     {
         if (!context.Strict || !string.IsNullOrWhiteSpace((string)element.Attribute("condition"))) return true;
         IXmlLineInfo line = element;
-        Log.Error("XML loader: <{0}> in '{1}' requires a non-empty condition (line {2} at pos {3}).",
+        Log.Error("[OcbElectricityOverhaul] XML loader: <{0}> in '{1}' requires a non-empty condition (line {2} at pos {3}).",
             element.Name, patch.Filename, line.LineNumber, line.LinePosition);
         stack.Invalid = true;
         return false;
@@ -976,7 +976,7 @@ static class ModXmlPatcher
                     // Ignore unknown attributes for now
                     if (attr.Name != "condition")
                     {
-                        Log.Warning("Ignoring unknown attribute {0}", attr.Name);
+                        Log.Warning("[OcbElectricityOverhaul] Ignoring unknown attribute {0}", attr.Name);
                         continue;
                     }
                     // Evaluate one or'ed condition
@@ -1001,7 +1001,7 @@ static class ModXmlPatcher
                 // Check for correct parser state
                 if (!stack.IfClauseParsed)
                 {
-                    Log.Error("XML loader: Found <modelsif> clause out of order in '{0}'.", _patchFile.Filename);
+                    Log.Error("[OcbElectricityOverhaul] XML loader: Found <modelsif> clause out of order in '{0}'.", _patchFile.Filename);
                     return false;
                 }
                 if (context.Strict && stack.Invalid) return false;
@@ -1025,7 +1025,7 @@ static class ModXmlPatcher
                     // Ignore unknown attributes for now
                     if (attr.Name != "condition")
                     {
-                        Log.Warning("Ignoring unknown attribute {0}", attr.Name);
+                        Log.Warning("[OcbElectricityOverhaul] Ignoring unknown attribute {0}", attr.Name);
                         continue;
                     }
                     // Evaluate one or'ed condition
@@ -1049,7 +1049,7 @@ static class ModXmlPatcher
 
                 if (context.Strict && (!stack.IfClauseParsed || stack.Invalid))
                 {
-                    Log.Error("XML loader: Found <modelse> without a valid open conditional chain in '{0}'.", _patchFile.Filename);
+                    Log.Error("[OcbElectricityOverhaul] XML loader: Found <modelse> without a valid open conditional chain in '{0}'.", _patchFile.Filename);
                     return false;
                 }
                 // Reset flags first
@@ -1075,7 +1075,7 @@ static class ModXmlPatcher
         if (string.IsNullOrEmpty(value)) return 0;
         if (int.TryParse(value, out int version)) return version;
         IXmlLineInfo line = patch.XmlDoc.Root;
-        Log.Error("XML loader: Invalid patcher-version '{0}' in '{1}' (line {2} at pos {3}).",
+        Log.Error("[OcbElectricityOverhaul] XML loader: Invalid patcher-version '{0}' in '{1}' (line {2} at pos {3}).",
             value, patch.Filename, line.LineNumber, line.LinePosition);
         return -1;
     }
@@ -1136,14 +1136,14 @@ static class ModXmlPatcher
             if (_patchFile == null) return false;
             if (_patchFile.XmlDoc == null)
             {
-                Log.Error("XML loader: XML patch '{0}' has no document.", _patchFile.Filename);
+                Log.Error("[OcbElectricityOverhaul] XML loader: XML patch '{0}' has no document.", _patchFile.Filename);
                 __result = false;
                 return false;
             }
             XElement element = _patchFile.XmlDoc.Root;
             if (element == null)
             {
-                Log.Error("XML loader: XML patch '{0}' has no root element.", _patchFile.Filename);
+                Log.Error("[OcbElectricityOverhaul] XML loader: XML patch '{0}' has no root element.", _patchFile.Filename);
                 __result = false;
                 return false;
             }
@@ -1157,7 +1157,7 @@ static class ModXmlPatcher
             Type provider = FindProvider(required);
             if (provider == null)
             {
-                Log.Error("XML loader: XML patch '{0}' requires patcher version {1}, but no capable provider is registered.",
+                Log.Error("[OcbElectricityOverhaul] XML loader: XML patch '{0}' requires patcher version {1}, but no capable provider is registered.",
                     _patchFile.Filename, required);
                 __result = false;
                 _patchFile = null;

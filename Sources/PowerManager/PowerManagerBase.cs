@@ -145,15 +145,15 @@ public class PowerManagerBase
         catch (Exception err)
         {
             Loaded = false;
-            Log.Warning("Failed to read Power Manager Save State");
-            Log.Warning("Error: {0}", err);
+            Log.Warning("[OcbElectricityOverhaul] Failed to read Power Manager Save State");
+            Log.Warning("[OcbElectricityOverhaul] Error: {0}", err);
             ClearPowerNodes();
             if (!SdFile.Exists(path2))
             {
-                Log.Error("Power manager backup is missing; refusing to overwrite the failed save");
+                Log.Error("[OcbElectricityOverhaul] Power manager backup is missing; refusing to overwrite the failed save");
                 throw new InvalidDataException("Failed to load power.dat and no backup is available", err);
             }
-            Log.Warning("Falling back to read previous backup file");
+            Log.Warning("[OcbElectricityOverhaul] Falling back to read previous backup file");
             try
             {
                 using (Stream _stream = SdFile.OpenRead(path2))
@@ -170,7 +170,7 @@ public class PowerManagerBase
             {
                 ClearPowerNodes();
                 Loaded = false;
-                Log.Error("Failed to read power manager backup; refusing to overwrite either save");
+                Log.Error("[OcbElectricityOverhaul] Failed to read power manager backup; refusing to overwrite either save");
                 throw new InvalidDataException("Failed to load power.dat and its backup", new AggregateException(err, backupError));
             }
         }
@@ -379,7 +379,7 @@ public class PowerManagerBase
     {
         try
         {
-            Log.Out(string.Format("{0}{1}({2}) - Pos:{3} | Powered:{4}", (object)new string('\t',
+            Log.Out(string.Format("[OcbElectricityOverhaul] {0}{1}({2}) - Pos:{3} | Powered:{4}", (object)new string('\t',
                 item.Depth > (ushort)100 ? 0 : (int)item.Depth + 1), (object)item.ToString(),
                 (object)item.Depth, (object)item.Position, (object)item.IsPowered));
             for (int index = 0; index < item.Children.Count; ++index)
@@ -387,7 +387,7 @@ public class PowerManagerBase
         }
         catch (Exception ex)
         {
-            Log.Exception(ex);
+            Log.Error("[OcbElectricityOverhaul] {0}", ex);
         }
     }
 

@@ -222,14 +222,14 @@ public class OcbPowerSource : PowerSource
         {
             if (bool.TryParse(value, out bool result))
                 GamePrefs.Set(EnumParser.Parse<EnumGamePrefs>(name), result);
-            else Log.Error("Could not parse boolean `{0}` for {1}", value, name);
+            else Log.Error("[OcbElectricityOverhaul] Could not parse boolean `{0}` for {1}", value, name);
         }
 
         static void SetInt(string name, string value)
         {
             if (int.TryParse(value, out int result))
                 GamePrefs.Set(EnumParser.Parse<EnumGamePrefs>(name), result);
-            else Log.Error("Could not parse integer `{0}` for {1}", value, name);
+            else Log.Error("[OcbElectricityOverhaul] Could not parse integer `{0}` for {1}", value, name);
         }
 
         static void Prefix(XmlFile _xmlFile)

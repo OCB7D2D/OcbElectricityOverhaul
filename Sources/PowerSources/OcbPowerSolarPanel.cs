@@ -96,7 +96,7 @@ public class OcbPowerSolarPanel : PowerSolarPanelBase
                 Chunk.LIGHT_TYPE.SUN);
         }
 
-        if (sunLight > 15) Log.Warning("Sun light is too bright!?");
+        if (sunLight > 15) Log.Warning("[OcbElectricityOverhaul] Sun light is too bright!?");
 
         this.lastHasLight = this.HasLight;
 
